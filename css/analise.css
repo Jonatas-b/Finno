@@ -39,9 +39,19 @@
 
 .bars-infos .bar-fill {
   height: 100%;
-  width: 56%;
+  width: 0%;
   background: var(--destaque);
   border-radius: 0.75rem;
+}
+
+#necessidadesBarra {
+  background: var(--necessidades-bg);
+}
+#desejosBarra {
+  background: var(--desejos-bg);
+}
+#poupancaBarra {
+  background: var(--destaque);
 }
 
 .porcentagem {
@@ -53,7 +63,11 @@
 .card-destaque {
   border: solid 1px var(--destaque);
   color: var(--destaque);
-  background: linear-gradient(165deg, rgba(59, 109, 17, 0.2) 0%, rgba(255, 255, 255, 0.22) 100%);
+  background: linear-gradient(
+    165deg,
+    rgba(59, 109, 17, 0.2) 0%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
 }
 
 .analise .card-destaque ul {

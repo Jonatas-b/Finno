@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { dataEstaNoMes, filtrarPorMes } from "../js/modules/filtros.js";
+import { dataEstaNoMes, filtrarPorMes, filtrarPorGrupoCategorias } from "../js/modules/filtros.js";
 
 test("dataEstaNoMes: data dentro do mês devolve true", () => {
   assert.equal(dataEstaNoMes("2026-11-10", "2026-11"), true);
@@ -34,4 +34,28 @@ test("filtrarPorMes continua usando a mesma regra", () => {
   ];
 
   assert.deepEqual(filtrarPorMes(lista, "2026-11").map(t => t.id), [1, 3]);
+});
+
+test("filtrarPorGrupoCategorias: mantém só as categorias da lista", () => {
+  const lista = [
+    { id: 1, categoria: "moradia" },
+    { id: 2, categoria: "lazer" },
+    { id: 3, categoria: "saude" },
+  ];
+
+  assert.deepEqual(filtrarPorGrupoCategorias(lista, ["moradia", "saude"]).map(t => t.id), [1, 3]);
+});
+
+test("filtrarPorGrupoCategorias: lista de categorias vazia devolve vazio", () => {
+  assert.deepEqual(filtrarPorGrupoCategorias([{ id: 1, categoria: "moradia" }], []), []);
+});
+
+test("filtrarPorGrupoCategorias: nenhuma transação pertence ao grupo", () => {
+  assert.deepEqual(filtrarPorGrupoCategorias([{ id: 1, categoria: "lazer" }], ["moradia"]), []);
+});
+
+test("filtrarPorGrupoCategorias: receita nunca entra em um grupo de despesas", () => {
+  const lista = [{ id: 1, categoria: "receita" }, { id: 2, categoria: "moradia" }];
+
+  assert.deepEqual(filtrarPorGrupoCategorias(lista, ["moradia", "alimentacao"]).map(t => t.id), [2]);
 });

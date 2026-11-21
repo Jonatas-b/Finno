@@ -1,7 +1,19 @@
 // Regras de cálculo do Finno
-import { filtrarDespesas, filtrarReceitas, filtrarPorMesECategoria, somarValores } from "./filtros.js";
+import {
+  filtrarDespesas,
+  filtrarReceitas,
+  filtrarPorMesECategoria,
+  somarValores,
+  filtrarPorGrupoCategorias,
+} from "./filtros.js";
+import { necessidade, desejo } from "../utils/categorias.js";
 
 const META_PERCENTUAL_PADRAO = 50;
+export const METAS_REGRA_503020 = {
+  necessidades: 50,
+  desejos: 30,
+  poupanca: 20,
+};
 
 // Converte userConfig.alerta para número
 export function lerMetaPercentual(alerta) {
@@ -34,8 +46,24 @@ export function textoPercentualRestante(percentual) {
     : `Excedeu ${Math.abs(arredondado)}%`;
 }
 
+export function textoPercentualDoGrupo(percentual) {
+  if (percentual === null) {
+    return "-";
+  }
+  if (percentual <= 0) {
+    return "0%";
+  }
+  return `${Math.round(percentual)}%`;
+}
+
 // Resumo que alimenta os cards. Depende só do mês (mês vazio = todo o período)
-export function calcularResumoDoMes(transacoes, mesFiltrado, mesAtual, salario, alerta) {
+export function calcularResumoDoMes(
+  transacoes,
+  mesFiltrado,
+  mesAtual,
+  salario,
+  alerta,
+) {
   const doMes = filtrarPorMesECategoria(transacoes, mesFiltrado, "todos");
   const { gasto, receita } = resumirTransacoes(doMes);
   const meta = lerMetaPercentual(alerta);
@@ -68,4 +96,61 @@ export function calcularResumoDoMes(transacoes, mesFiltrado, mesAtual, salario, 
     meta,
     metaEstourada: percentualGasto !== null && percentualGasto > meta,
   };
+}
+
+function montarGrupo(valor, renda, meta) {
+  return {
+    valor,
+    percentual: calcularPercentual(valor, renda),
+    meta,
+  };
+}
+
+export function calcularRegra503020(doMes, salario) {
+  const { gasto, receita } = resumirTransacoes(doMes);
+  const renda = salario + receita;
+  const necessidades = somarValores(
+    filtrarPorGrupoCategorias(doMes, necessidade),
+  );
+  const desejos = somarValores(filtrarPorGrupoCategorias(doMes, desejo));
+  const poupanca = renda - gasto;
+  const naoClassificado = gasto - necessidades - desejos;
+
+  return {
+    renda,
+    necessidades: montarGrupo(
+      necessidades,
+      renda,
+      METAS_REGRA_503020.necessidades,
+    ),
+    desejos: montarGrupo(desejos, renda, METAS_REGRA_503020.desejos),
+    poupanca: montarGrupo(poupanca, renda, METAS_REGRA_503020.poupanca),
+    naoClassificado,
+  };
+}
+
+export function grupoEstaNaMeta(chave, percentual) {
+  const meta = METAS_REGRA_503020[chave];
+
+  if (meta === undefined) {
+    throw new Error(`Grupo desconhecido: ${chave}`);
+  }
+
+  if (percentual === null) return null;
+
+  if (chave === "poupanca") {
+    return percentual >= meta;
+  }
+
+  return percentual <= meta;
+}
+
+export function larguraDaBarra(percentual) {
+  if (percentual === null || percentual <= 0) {
+    return 0;
+  }
+  if (percentual >= 100) {
+    return 100;
+  }
+  return percentual;
 }
