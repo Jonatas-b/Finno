@@ -1,11 +1,5 @@
 // Regras de cálculo do Finno
-import {
-  filtrarDespesas,
-  filtrarReceitas,
-  filtrarPorMesECategoria,
-  somarValores,
-  filtrarPorGrupoCategorias,
-} from "./filtros.js";
+import { filtrarDespesas, filtrarReceitas, filtrarPorMesECategoria, somarValores, filtrarPorGrupoCategorias } from "./filtros.js";
 import { necessidade, desejo } from "../utils/categorias.js";
 
 const META_PERCENTUAL_PADRAO = 50;
@@ -41,9 +35,7 @@ export function mesTemSalario(mesFiltrado, mesAtual) {
 
 export function textoPercentualRestante(percentual) {
   const arredondado = Math.round(percentual);
-  return arredondado >= 0
-    ? `${arredondado}% restante`
-    : `Excedeu ${Math.abs(arredondado)}%`;
+  return arredondado >= 0 ? `${arredondado}% restante` : `Excedeu ${Math.abs(arredondado)}%`;
 }
 
 export function textoPercentualDoGrupo(percentual) {
@@ -57,13 +49,7 @@ export function textoPercentualDoGrupo(percentual) {
 }
 
 // Resumo que alimenta os cards. Depende só do mês (mês vazio = todo o período)
-export function calcularResumoDoMes(
-  transacoes,
-  mesFiltrado,
-  mesAtual,
-  salario,
-  alerta,
-) {
+export function calcularResumoDoMes(transacoes, mesFiltrado, mesAtual, salario, alerta) {
   const doMes = filtrarPorMesECategoria(transacoes, mesFiltrado, "todos");
   const { gasto, receita } = resumirTransacoes(doMes);
   const meta = lerMetaPercentual(alerta);
@@ -109,20 +95,14 @@ function montarGrupo(valor, renda, meta) {
 export function calcularRegra503020(doMes, salario) {
   const { gasto, receita } = resumirTransacoes(doMes);
   const renda = salario + receita;
-  const necessidades = somarValores(
-    filtrarPorGrupoCategorias(doMes, necessidade),
-  );
+  const necessidades = somarValores(filtrarPorGrupoCategorias(doMes, necessidade));
   const desejos = somarValores(filtrarPorGrupoCategorias(doMes, desejo));
   const poupanca = renda - gasto;
   const naoClassificado = gasto - necessidades - desejos;
 
   return {
     renda,
-    necessidades: montarGrupo(
-      necessidades,
-      renda,
-      METAS_REGRA_503020.necessidades,
-    ),
+    necessidades: montarGrupo(necessidades, renda, METAS_REGRA_503020.necessidades),
     desejos: montarGrupo(desejos, renda, METAS_REGRA_503020.desejos),
     poupanca: montarGrupo(poupanca, renda, METAS_REGRA_503020.poupanca),
     naoClassificado,

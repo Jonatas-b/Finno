@@ -1,8 +1,4 @@
-import {
-  METAS_REGRA_503020,
-  larguraDaBarra,
-  textoPercentualDoGrupo,
-} from "./calculos.js";
+import { METAS_REGRA_503020, larguraDaBarra, textoPercentualDoGrupo } from "./calculos.js";
 
 export function renderizarRegra503020(resultado) {
   Object.keys(METAS_REGRA_503020).forEach((chave) => {
