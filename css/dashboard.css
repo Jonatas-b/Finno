@@ -17,7 +17,7 @@
   padding: 1rem;
   border-radius: 0.5rem;
   font-size: 1rem;
-  display: flex;
+  display: none;
   gap: 0.5rem;
   align-items: center;
 }
@@ -26,7 +26,6 @@
   display: flex;
   gap: 1.5rem;
 }
-
 
 .card b {
   display: flex;

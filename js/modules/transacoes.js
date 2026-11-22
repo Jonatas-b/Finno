@@ -8,7 +8,9 @@ import { calcularResumoDoMes, textoPercentualRestante } from "./calculos.js";
 
 // EXIBIR AS LINHAS DAS TABELAS DE LANÇAMENTO, RESUMO NO DASHBOARD E HISTÓRICO
 export function criarLinhaTabelaLancamentos(transacao) {
-  document.getElementById("tabelaLancamentos").insertAdjacentHTML("beforeend", `
+  document.getElementById("tabelaLancamentos").insertAdjacentHTML(
+    "beforeend",
+    `
     <tr>
       <td>${capitalizar(transacao.descricao)}</td>
       <td class="item-name"><i class="fa-solid fa-circle" style="color: ${categorias[transacao.categoria].cor}"></i>${categorias[transacao.categoria].label}</td>
@@ -17,21 +19,27 @@ export function criarLinhaTabelaLancamentos(transacao) {
       <td>${formatarComoMoeda(transacao.valor)}</td>
       <td><div><button data-id="${transacao.id}" data-acao="editar" >Editar</button><button data-id="${transacao.id}" data-acao="excluir" >Excluir</button></div></td>
     </tr>
-  `);
+  `,
+  );
 }
 
 export function criarLinhaTabelaResumo(transacao) {
-  document.getElementById("tabelaResumo").insertAdjacentHTML("beforeend", `
+  document.getElementById("tabelaResumo").insertAdjacentHTML(
+    "beforeend",
+    `
     <tr>
       <td>${capitalizar(transacao.descricao)}</td>
       <td class="item-name"><i class="fa-solid fa-circle" style="color: ${categorias[transacao.categoria].cor}"></i>${categorias[transacao.categoria].label}</td>
       <td>${formatarComoMoeda(transacao.valor)}</td>
     </tr>
-  `);
+  `,
+  );
 }
 
 export function criarLinhaTabelaHistorico(transacao) {
-  document.getElementById("tabelaLancamentosHistorico").insertAdjacentHTML("beforeend", `
+  document.getElementById("tabelaLancamentosHistorico").insertAdjacentHTML(
+    "beforeend",
+    `
     <tr>
       <td>${capitalizar(transacao.descricao)}</td>
       <td class="item-name"><i class="fa-solid fa-circle" style="color: ${categorias[transacao.categoria].cor}"></i>${categorias[transacao.categoria].label}</td>
@@ -39,7 +47,8 @@ export function criarLinhaTabelaHistorico(transacao) {
       <td>${capitalizar(transacao.recorrencia)}</td>
       <td>${formatarComoMoeda(transacao.valor)}</td>
     </tr>
-  `);
+  `,
+  );
 }
 
 export function renderizarResumo() {
@@ -50,9 +59,12 @@ export function renderizarResumo() {
   const ultimosLancamentos = lancamentosDoMes.slice(-4).reverse();
 
   if (ultimosLancamentos.length === 0) {
-    document.getElementById("tabelaResumo").insertAdjacentHTML("beforeend", `
+    document.getElementById("tabelaResumo").insertAdjacentHTML(
+      "beforeend",
+      `
       <tr><td colspan="3">Nenhum lançamento ainda.</td></tr>
-    `);
+    `,
+    );
     return;
   }
 
@@ -69,9 +81,12 @@ export function carregarLancamentos() {
   const lancamentosDoMes = filtrarPorMes(userConfig.transacoes, obterMesAtual());
 
   if (lancamentosDoMes.length === 0) {
-    document.getElementById("tabelaLancamentos").insertAdjacentHTML("beforeend", `
+    document.getElementById("tabelaLancamentos").insertAdjacentHTML(
+      "beforeend",
+      `
       <tr><td colspan="6">Nenhum lançamento ainda.</td></tr>
-    `);
+    `,
+    );
   }
 
   lancamentosDoMes.forEach(function (elemento) {
@@ -130,12 +145,12 @@ export function definirTipo(tipo) {
 }
 
 let idEmEdicao = null;
-const tituloFormularioPadrao = document.getElementById('tituloFormulario').textContent.trim();
-const salvarLancamentoPadrao = document.getElementById('salvarLancamento').textContent.trim();
-const cancelarLancamentoPadrao = document.getElementById('cancelarLancamento').textContent.trim();
+const tituloFormularioPadrao = document.getElementById("tituloFormulario").textContent.trim();
+const salvarLancamentoPadrao = document.getElementById("salvarLancamento").textContent.trim();
+const cancelarLancamentoPadrao = document.getElementById("cancelarLancamento").textContent.trim();
 
-export function iniciarEdicao (id) {
-  const transacao = getUserConfig().transacoes.find(item => item.id === id);
+export function iniciarEdicao(id) {
+  const transacao = getUserConfig().transacoes.find((item) => item.id === id);
   if (transacao === undefined) return;
 
   // Primeiro o tipo (cria a option "Receita" se preciso), depois os campos:
@@ -144,18 +159,22 @@ export function iniciarEdicao (id) {
   preencherFormulario(transacao);
   idEmEdicao = id;
 
-  document.getElementById('tituloFormulario').textContent = "Editar lançamento";
-  document.getElementById('salvarLancamento').textContent = "Salvar edição";
-  document.getElementById('cancelarLancamento').textContent = "Cancelar edição";
+  document.getElementById("tituloFormulario").textContent = "Editar lançamento";
+  document.getElementById("salvarLancamento").textContent = "Salvar edição";
+  document.getElementById("cancelarLancamento").textContent = "Cancelar edição";
 }
 
-export function encerrarEdicao () {
-  document.getElementById('tituloFormulario').textContent = tituloFormularioPadrao;
-  document.getElementById('salvarLancamento').textContent = salvarLancamentoPadrao;
-  document.getElementById('cancelarLancamento').textContent = cancelarLancamentoPadrao;
+export function encerrarEdicao() {
+  document.getElementById("tituloFormulario").textContent = tituloFormularioPadrao;
+  document.getElementById("salvarLancamento").textContent = salvarLancamentoPadrao;
+  document.getElementById("cancelarLancamento").textContent = cancelarLancamentoPadrao;
   limparFormulario();
   definirTipo("despesa");
   idEmEdicao = null;
+}
+
+export function estaEditando() {
+  return idEmEdicao !== null;
 }
 
 // A tabela de lançamentos mostra só o mês atual. Quando o lançamento cai em outro mês,
@@ -175,13 +194,13 @@ export function lancarDespesa(aoSalvar) {
     let valorEmReais = Number(apenasDigitos) / 100;
     evento.target.value = valorEmReais.toLocaleString("pt-BR", {
       style: "currency",
-      currency: "BRL"
+      currency: "BRL",
     });
   });
 
-  document.getElementById("salvarLancamento").addEventListener('click', function () {
+  document.getElementById("salvarLancamento").addEventListener("click", function () {
     const dados = lerFormulario();
-      
+
     if (dados.descricao === "" || dados.data === "") {
       alert("Preencha todos os campos obrigatórios.");
       return;
@@ -196,9 +215,7 @@ export function lancarDespesa(aoSalvar) {
     if (idEmEdicao !== null) {
       const atualizou = atualizarTransacao(idEmEdicao, dados);
       encerrarEdicao();
-      mensagem = atualizou
-        ? "Edição concluída." + avisoDeOutroMes(dados.data)
-        : "Este lançamento não existe mais, então nada foi alterado.";
+      mensagem = atualizou ? "Edição concluída." + avisoDeOutroMes(dados.data) : "Este lançamento não existe mais, então nada foi alterado.";
     } else {
       adicionarTransacao({ id: Date.now(), ...dados });
       limparFormulario();
@@ -207,12 +224,11 @@ export function lancarDespesa(aoSalvar) {
 
     aoSalvar();
     alert(mensagem);
-    
   });
 }
 
-export function ligarAcoesDaTabela (aoSalvar) {
-  document.getElementById('tabelaLancamentos').addEventListener('click', function (evento) {
+export function ligarAcoesDaTabela(aoSalvar) {
+  document.getElementById("tabelaLancamentos").addEventListener("click", function (evento) {
     const btn = evento.target.closest("button");
     if (btn === null) return;
 
@@ -224,16 +240,15 @@ export function ligarAcoesDaTabela (aoSalvar) {
       if (idBtnClicado === idEmEdicao) {
         encerrarEdicao();
       }
-    }
-    else if (btn.dataset.acao === "editar") {
+    } else if (btn.dataset.acao === "editar") {
       iniciarEdicao(idBtnClicado);
-      document.getElementById('description').focus();
+      document.getElementById("description").focus();
     }
   });
 }
 
-export function cancelarLancamento () {
-  document.getElementById('cancelarLancamento').addEventListener('click', () => {
+export function cancelarLancamento() {
+  document.getElementById("cancelarLancamento").addEventListener("click", () => {
     encerrarEdicao();
   });
 }

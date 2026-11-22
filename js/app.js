@@ -1,7 +1,7 @@
 import { trocaTela } from "./router.js";
 import { capitalizar } from "./utils/texto.js";
 import { formatarComoMoeda, desformatarMoeda } from "./utils/moeda.js";
-import { carregarUsuario, getUserConfig, atualizarDadosUsuario } from "./modules/usuario.js";
+import { carregarUsuario, getUserConfig, atualizarDadosUsuario, removerTransacoesDoMes } from "./modules/usuario.js";
 import {
   lancarDespesa,
   ligarAcoesDaTabela,
@@ -10,15 +10,12 @@ import {
   percentualComprometido,
   cancelarLancamento,
   definirTipo,
+  estaEditando,
+  encerrarEdicao,
 } from "./modules/transacoes.js";
+import { exibirDataAtual, obterMesAtual, converterDataParaEscrita } from "./utils/data.js";
 import { toggleTema } from "./modules/tema.js";
-import { exibirDataAtual, obterMesAtual } from "./utils/data.js";
-import {
-  categoriaReceita,
-  filtrarPorMes,
-  filtrarPorCategoria,
-  somarValores,
-} from "./modules/filtros.js";
+import { categoriaReceita, filtrarPorMes, filtrarPorCategoria, somarValores } from "./modules/filtros.js";
 import { calcularResumoDoMes, calcularRegra503020 } from "./modules/calculos.js";
 import { categorias } from "./utils/categorias.js";
 import { atualizarHistorico, iniciarFiltrosHistorico } from "./modules/historico.js";
@@ -28,17 +25,17 @@ function atualizarInfos() {
   carregarUsuario();
   const userConfig = getUserConfig();
 
-  const transacoes = getUserConfig().transacoes;
-  const doMes = filtrarPorMes(transacoes, obterMesAtual());
-
+  const transacoes = userConfig.transacoes;
   const mesAtual = obterMesAtual();
-  const resumo = calcularResumoDoMes(
-    transacoes,
-    mesAtual,
-    mesAtual,
-    userConfig.salario,
-    userConfig.alerta,
-  );
+
+  const resumo = calcularResumoDoMes(transacoes, mesAtual, mesAtual, userConfig.salario, userConfig.alerta);
+
+  if (resumo.metaEstourada) {
+    document.getElementById("cardMetaEstourada").style.display = "flex";
+    document.getElementById("alertaMetaEstourada").innerText = `Você já comprometeu ${Math.round(resumo.percentualGasto)}% do seu salário este mês.`;
+  } else {
+    document.getElementById("cardMetaEstourada").style.display = "none";
+  }
 
   if (userConfig.tema == "dark") {
     document.documentElement.classList.add("dark");
@@ -56,8 +53,7 @@ function atualizarInfos() {
   document.getElementById("saudacaoNome").innerText = `Olá, ${capitalizar(userConfig.nome)}`;
   document.getElementById("inputName").value = capitalizar(userConfig.nome);
   document.getElementById("salario").innerText = `${formatarComoMoeda(userConfig.salario)}`;
-  if (localStorage.length >= 1)
-    document.getElementById("inputSalario").value = formatarComoMoeda(userConfig.salario);
+  if (localStorage.length >= 1) document.getElementById("inputSalario").value = formatarComoMoeda(userConfig.salario);
 
   function selecionarPorTexto() {
     const select = document.getElementById("inputAlerta");
@@ -71,7 +67,7 @@ function atualizarInfos() {
   }
   selecionarPorTexto();
 
-  exibirTabelaGastosPorCategoria(doMes);
+  exibirTabelaGastosPorCategoria(filtrarPorMes(transacoes, mesAtual));
 }
 
 function pegarInformacoesDoUser() {
@@ -111,8 +107,33 @@ function trocarTipoLancamento() {
 
 function limparTodosDados() {
   document.getElementById("btnDeleteAll").addEventListener("click", function () {
-    localStorage.clear();
-    location.reload(true);
+    if (window.confirm("Tem certeza que deseja excluir todos os seus dados? Essa ação não pode ser desfeita!")) {
+      localStorage.removeItem("finno_user");
+      location.reload();
+    }
+  });
+}
+
+function limparDadosMes() {
+  document.getElementById("btnDeleteMes").addEventListener("click", function () {
+    const mes = obterMesAtual();
+    const nomeMes = converterDataParaEscrita(mes);
+
+    carregarUsuario();
+    const quantidade = filtrarPorMes(getUserConfig().transacoes, mes).length;
+
+    if (quantidade === 0) {
+      alert(`Não há lançamentos em ${nomeMes} para excluir.`);
+      return;
+    }
+
+    const termo = quantidade === 1 ? "lançamento" : "lançamentos";
+    if (!window.confirm(`Excluir ${quantidade} ${termo} de ${nomeMes}? Essa ação não pode ser desfeita!`)) return;
+
+    removerTransacoesDoMes(mes);
+    atualizarTela();
+    // A tabela de lançamentos só mostra o mês atual: um item em edição é sempre deste mês
+    if (estaEditando()) encerrarEdicao();
   });
 }
 
@@ -154,6 +175,7 @@ trocaTela();
 toggleTema();
 pegarInformacoesDoUser();
 limparTodosDados();
+limparDadosMes();
 iniciarFiltrosHistorico();
 lancarDespesa(atualizarTela);
 ligarAcoesDaTabela(atualizarTela);

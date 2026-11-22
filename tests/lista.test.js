@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { atualizarPorId, removerPorId } from "../js/modules/lista.js";
+import { atualizarPorId, removerPorId, removerPorMes } from "../js/modules/lista.js";
 
 // Cada teste cria a sua própria lista: um teste nunca depende do que outro fez.
 const criarLista = () => [
@@ -43,7 +43,10 @@ test("atualizarPorId: um id falso em novosDados não sobrescreve o id original",
   const resultado = atualizarPorId(criarLista(), 2, { id: 999, descricao: "conta de luz" });
 
   assert.equal(resultado[1].id, 2);
-  assert.equal(resultado.some(item => item.id === 999), false);
+  assert.equal(
+    resultado.some((item) => item.id === 999),
+    false,
+  );
 });
 
 test("atualizarPorId: id inexistente devolve uma lista equivalente à de entrada", () => {
@@ -68,12 +71,16 @@ test("atualizarPorId: a lista original não é alterada", () => {
 test("atualizarPorId: lista vazia devolve lista vazia", () => {
   assert.deepEqual(atualizarPorId([], 1, { descricao: "x" }), []);
 });
+
 // removerPorId
 test("removerPorId: remove o item com o id informado", () => {
   const resultado = removerPorId(criarLista(), 2);
 
   assert.equal(resultado.length, 2);
-  assert.equal(resultado.some(item => item.id === 2), false);
+  assert.equal(
+    resultado.some((item) => item.id === 2),
+    false,
+  );
 });
 
 test("removerPorId: os outros itens ficam idênticos e na mesma ordem", () => {
@@ -105,4 +112,68 @@ test("removerPorId: lista vazia devolve lista vazia", () => {
 
 test("removerPorId: remover o único item devolve lista vazia", () => {
   assert.deepEqual(removerPorId([criarLista()[0]], 1), []);
+});
+
+// removerPorMes
+// Lista com vários meses, incluindo os limites (primeiro e último dia) e o mesmo mês em outro ano.
+const criarListaVariosMeses = () => [
+  { id: 1, descricao: "dia 31 do mês anterior", valor: 10, categoria: "lazer", data: "2026-10-31", recorrencia: "unica" },
+  { id: 2, descricao: "primeiro dia", valor: 20, categoria: "alimentacao", data: "2026-11-01", recorrencia: "unica" },
+  { id: 3, descricao: "salário extra", valor: 500, categoria: "receita", data: "2026-11-15", recorrencia: "unica" },
+  { id: 4, descricao: "último dia", valor: 30, categoria: "moradia", data: "2026-11-30", recorrencia: "mensal" },
+  { id: 5, descricao: "primeiro dia do mês seguinte", valor: 40, categoria: "saude", data: "2026-12-01", recorrencia: "unica" },
+  { id: 6, descricao: "mesmo mês, ano anterior", valor: 50, categoria: "lazer", data: "2025-11-15", recorrencia: "unica" },
+];
+
+test("removerPorMes: remove despesas e receitas do mês informado", () => {
+  const resultado = removerPorMes(criarListaVariosMeses(), "2026-11");
+
+  assert.equal(
+    resultado.some((item) => item.data.startsWith("2026-11")),
+    false,
+  );
+  assert.equal(
+    resultado.some((item) => item.categoria === "receita"),
+    false,
+  );
+});
+
+test("removerPorMes: os limites do mês entram na remoção e os dias vizinhos ficam", () => {
+  const ids = removerPorMes(criarListaVariosMeses(), "2026-11").map((item) => item.id);
+
+  assert.deepEqual(ids, [1, 5, 6]);
+});
+
+test("removerPorMes: o mesmo mês de outro ano não é removido", () => {
+  const resultado = removerPorMes(criarListaVariosMeses(), "2026-11");
+
+  assert.equal(
+    resultado.some((item) => item.id === 6),
+    true,
+  );
+});
+
+test("removerPorMes: os itens que sobram ficam idênticos e na mesma ordem", () => {
+  const original = criarListaVariosMeses();
+  const resultado = removerPorMes(criarListaVariosMeses(), "2026-11");
+
+  assert.deepEqual(resultado, [original[0], original[4], original[5]]);
+});
+
+test("removerPorMes: mês sem lançamentos não remove nada", () => {
+  const resultado = removerPorMes(criarListaVariosMeses(), "2027-03");
+
+  assert.deepEqual(resultado, criarListaVariosMeses());
+});
+
+test("removerPorMes: lista vazia devolve lista vazia", () => {
+  assert.deepEqual(removerPorMes([], "2026-11"), []);
+});
+
+test("removerPorMes: não altera a lista original", () => {
+  const lista = criarListaVariosMeses();
+  const resultado = removerPorMes(lista, "2026-11");
+
+  assert.deepEqual(lista, criarListaVariosMeses());
+  assert.notEqual(resultado, lista);
 });

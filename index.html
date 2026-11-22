@@ -2,10 +2,7 @@
 <html lang="pt-br">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Finno - Gestor de Finanças Pessoais</title>
 
     <!-- Estilos -->
@@ -24,43 +21,20 @@
     <!-- Fonte -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&display=swap" rel="stylesheet" />
 
     <!-- Ícone do navegador -->
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="/assets/favicon_io/apple-touch-icon.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="/assets/favicon_io/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="/assets/favicon_io/favicon-16x16.png"
-    />
-    <!-- <link rel="manifest" href="/assets/favicon_io/site.webmanifest"> -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon_io/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_io/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon_io/favicon-16x16.png" />
+    <link rel="manifest" href="/assets/favicon_io/site.webmanifest" />
 
     <!-- Ícones da UI -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
   </head>
   <body>
     <nav class="sidebar">
@@ -99,10 +73,7 @@
         </div>
       </div>
 
-      <!-- <p class="warning">
-        <i class="fa-solid fa-warning"></i>Você já comprometeu 76% do seu
-        salário este mês.
-      </p> -->
+      <p class="warning" id="cardMetaEstourada"><i class="fa-solid fa-warning"></i><span id="alertaMetaEstourada"></span></p>
 
       <div class="cards">
         <div class="card">
@@ -168,24 +139,14 @@
       <div class="card">
         <h3 id="tituloFormulario">Novo lançamento</h3>
         <div class="buttons">
-          <button class="despeza active" id="btnDespesa">
-            <i class="fa-solid fa-arrow-down"></i> Despesas
-          </button>
-          <button class="receita" id="btnReceita">
-            <i class="fa-solid fa-arrow-up"></i> Receita
-          </button>
+          <button class="despeza active" id="btnDespesa"><i class="fa-solid fa-arrow-down"></i> Despesas</button>
+          <button class="receita" id="btnReceita"><i class="fa-solid fa-arrow-up"></i> Receita</button>
         </div>
 
         <div class="lacamento-config">
           <div class="inputAndLabel">
             <label for="description">DESCRIÇÃO</label>
-            <input
-              type="text"
-              id="description"
-              maxlength="20"
-              class="input"
-              placeholder="Ex: Compras do Mês, Conta de Luz..."
-            />
+            <input type="text" id="description" maxlength="20" class="input" placeholder="Ex: Compras do Mês, Conta de Luz..." />
           </div>
           <div class="inputAndLabel">
             <label for="value">VALOR</label>
@@ -219,9 +180,7 @@
         </div>
 
         <div class="confirm-buttons">
-          <button id="salvarLancamento" class="salvar">
-            Salvar lançamento
-          </button>
+          <button id="salvarLancamento" class="salvar">Salvar lançamento</button>
           <button id="cancelarLancamento" class="cancelar">Cancelar</button>
         </div>
       </div>
@@ -294,18 +253,9 @@
       <div class="card card-destaque">
         <h3>Análise financeira do mês</h3>
         <ul>
-          <li>
-            <i class="fa-solid fa-arrow-right"></i>Poupança zerada — você está
-            gastando 100% da renda. Risco alto.
-          </li>
-          <li>
-            <i class="fa-solid fa-arrow-right"></i>Lazer em R$ 620 está 40%
-            acima da média dos últimos 3 meses (R$ 443).
-          </li>
-          <li>
-            <i class="fa-solid fa-arrow-right"></i>Se reduzir lazer em R$ 300,
-            já cobre 30% da meta de poupança ideal.
-          </li>
+          <li><i class="fa-solid fa-arrow-right"></i>Poupança zerada — você está gastando 100% da renda. Risco alto.</li>
+          <li><i class="fa-solid fa-arrow-right"></i>Lazer em R$ 620 está 40% acima da média dos últimos 3 meses (R$ 443).</li>
+          <li><i class="fa-solid fa-arrow-right"></i>Se reduzir lazer em R$ 300, já cobre 30% da meta de poupança ideal.</li>
           <!-- <li>
             <i class="fa-solid fa-arrow-right"></i>Projeção: se mantiver o ritmo
             atual, fecha o mês com R$ 950 de saldo.
@@ -392,12 +342,7 @@
             <p>Salário mensal líquido</p>
             <h5>Usado para calcular % comprometido e regra 50/30/20</h5>
           </div>
-          <input
-            type="text"
-            id="inputSalario"
-            placeholder="R$ 0,00"
-            class="input"
-          />
+          <input type="text" id="inputSalario" placeholder="R$ 0,00" class="input" />
         </div>
         <div class="config">
           <div class="infoConfig">
@@ -422,9 +367,7 @@
             <p>Tema</p>
             <h5>Dark ou light mode</h5>
           </div>
-          <button id="buttonToggleThemeConfig" class="btnGreen">
-            Light mode
-          </button>
+          <button id="buttonToggleThemeConfig" class="btnGreen">Light mode</button>
         </div>
       </div>
       <div class="card">
@@ -434,14 +377,12 @@
             <p>Exportar backup completo</p>
             <h5>Todos os lançamentos em JSON</h5>
           </div>
-          <button class="btnGreen">
-            <i class="fa-solid fa-arrow-down"></i>Exportar
-          </button>
+          <button class="btnGreen"><i class="fa-solid fa-arrow-down"></i>Exportar</button>
         </div>
         <div class="config">
           <div class="infoConfig">
             <p>Limpar dados do mês atual</p>
-            <h5>Remove todos os lançamentos de maio 2026</h5>
+            <h5 id="descricaoLimparMes"></h5>
           </div>
           <button id="btnDeleteMes" class="btnDel">Limpar mês</button>
         </div>

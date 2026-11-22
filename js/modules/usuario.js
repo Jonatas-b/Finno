@@ -1,4 +1,4 @@
-import { atualizarPorId, removerPorId } from "./lista.js";
+import { atualizarPorId, removerPorId, removerPorMes } from "./lista.js";
 
 // Objeto user
 let userConfig = {
@@ -6,8 +6,8 @@ let userConfig = {
   salario: 0,
   alerta: 50 + "%",
   tema: "light",
-  transacoes: []
-}
+  transacoes: [],
+};
 
 export function getUserConfig() {
   return userConfig;
@@ -30,7 +30,7 @@ export function carregarUsuario() {
     userConfig.alerta = userConfig.alerta || 50 + "%";
     userConfig.tema = userConfig.tema || "light";
     userConfig.transacoes = userConfig.transacoes || [];
-    
+
     return userConfig;
   }
   return null;
@@ -45,7 +45,7 @@ export function adicionarTransacao(transacao) {
   salvarUsuario();
 }
 
-export function removerTransacao (id) {
+export function removerTransacao(id) {
   userConfig.transacoes = removerPorId(userConfig.transacoes, id);
   salvarUsuario();
 }
@@ -55,7 +55,7 @@ export function removerTransacao (id) {
 // depois que esta página carregou, e a memória desta aba estaria desatualizada.
 export function atualizarTransacao(id, novosDados) {
   if (carregarUsuario() === null) return false;
-  if (!userConfig.transacoes.some(item => item.id === id)) return false;
+  if (!userConfig.transacoes.some((item) => item.id === id)) return false;
 
   userConfig.transacoes = atualizarPorId(userConfig.transacoes, id, novosDados);
   salvarUsuario();
@@ -65,4 +65,14 @@ export function atualizarTransacao(id, novosDados) {
 export function atualizarTema(tema) {
   userConfig.tema = tema;
   salvarUsuario();
+}
+
+// Devolve quantos lançamentos foram removidos.
+export function removerTransacoesDoMes(mes) {
+  if (carregarUsuario() === null) return 0;
+
+  const quantidadeAntes = userConfig.transacoes.length;
+  userConfig.transacoes = removerPorMes(userConfig.transacoes, mes);
+  salvarUsuario();
+  return quantidadeAntes - userConfig.transacoes.length;
 }
