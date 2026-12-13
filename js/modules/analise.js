@@ -10,3 +10,25 @@ export function renderizarRegra503020(resultado) {
     texto.innerText = textoPercentualDoGrupo(percentual);
   });
 }
+
+function criarItemRecomendacao(texto) {
+  const li = document.createElement("li");
+  const icone = document.createElement("i");
+  icone.className = "fa-solid fa-arrow-right";
+  li.append(icone, texto);
+  return li;
+}
+
+export function renderizarRecomendacoes(lista) {
+  const listaRecomendacoes = document.getElementById("listaRecomendacoes");
+  listaRecomendacoes.innerHTML = "";
+
+  if (lista.length === 0) {
+    listaRecomendacoes.append(criarItemRecomendacao("Sem lançamentos neste mês para analisar."));
+    return;
+  }
+
+  lista.forEach((recomendacao) => {
+    listaRecomendacoes.append(criarItemRecomendacao(recomendacao.texto));
+  });
+}

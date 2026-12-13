@@ -2,24 +2,15 @@ import { trocaTela } from "./router.js";
 import { capitalizar } from "./utils/texto.js";
 import { formatarComoMoeda, desformatarMoeda } from "./utils/moeda.js";
 import { carregarUsuario, getUserConfig, atualizarDadosUsuario, removerTransacoesDoMes } from "./modules/usuario.js";
-import {
-  lancarDespesa,
-  ligarAcoesDaTabela,
-  carregarLancamentos,
-  renderizarResumo,
-  percentualComprometido,
-  cancelarLancamento,
-  definirTipo,
-  estaEditando,
-  encerrarEdicao,
-} from "./modules/transacoes.js";
+import { lancarDespesa, ligarAcoesDaTabela, carregarLancamentos, renderizarResumo, percentualComprometido, cancelarLancamento, definirTipo, estaEditando, encerrarEdicao } from "./modules/transacoes.js";
 import { exibirDataAtual, obterMesAtual, converterDataParaEscrita } from "./utils/data.js";
 import { toggleTema } from "./modules/tema.js";
 import { categoriaReceita, filtrarPorMes, filtrarPorCategoria, somarValores } from "./modules/filtros.js";
 import { calcularResumoDoMes, calcularRegra503020 } from "./modules/calculos.js";
 import { categorias } from "./utils/categorias.js";
 import { atualizarHistorico, iniciarFiltrosHistorico } from "./modules/historico.js";
-import { renderizarRegra503020 } from "./modules/analise.js";
+import { renderizarRegra503020, renderizarRecomendacoes } from "./modules/analise.js";
+import { gerarRecomendacoes, selecionarRecomendacoes } from "./modules/recomendacoes.js";
 
 function atualizarInfos() {
   carregarUsuario();
@@ -158,7 +149,9 @@ function exibirTabelaGastosPorCategoria(doMes) {
 function atualizarAnalise() {
   const { salario, transacoes } = getUserConfig();
   const doMes = filtrarPorMes(transacoes, obterMesAtual());
-  renderizarRegra503020(calcularRegra503020(doMes, salario));
+  const resultadoRegra503020 = calcularRegra503020(doMes, salario);
+  renderizarRegra503020(resultadoRegra503020);
+  renderizarRecomendacoes(selecionarRecomendacoes(gerarRecomendacoes(resultadoRegra503020)));
 }
 
 function atualizarTela() {
