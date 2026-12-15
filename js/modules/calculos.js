@@ -1,5 +1,5 @@
 // Regras de cálculo do Finno
-import { filtrarDespesas, filtrarReceitas, filtrarPorMesECategoria, somarValores, filtrarPorGrupoCategorias } from "./filtros.js";
+import { filtrarDespesas, filtrarReceitas, filtrarPorMesECategoria, somarValores, filtrarPorGrupoCategorias, filtrarPorMes } from "./filtros.js";
 import { necessidade, desejo } from "../utils/categorias.js";
 
 const META_PERCENTUAL_PADRAO = 50;
@@ -133,4 +133,21 @@ export function larguraDaBarra(percentual) {
     return 100;
   }
   return percentual;
+}
+
+export function agruparPorMes(transacoes, meses) {
+  const resumoDosMeses = [];
+
+  for (let i = 0; i < meses.length; i++) {
+    const doMes = filtrarPorMes(transacoes, meses[i]);
+    const { gasto, receita } = resumirTransacoes(doMes);
+    const resultado = {
+      mes: meses[i],
+      gasto,
+      receita,
+    };
+
+    resumoDosMeses.push(resultado);
+  }
+  return resumoDosMeses;
 }

@@ -42,3 +42,36 @@ export function converterParaFormatoBR(dataISO) {
   const [ano, mes, dia] = dataISO.split("-");
   return `${dia}/${mes}/${ano}`;
 }
+
+function desformatarData(mesAtual) {
+  const [ano, mes] = mesAtual.split("-");
+  const resultado = Number(ano) * 12 + (Number(mes) - 1);
+
+  return resultado;
+}
+
+function converterEmData(num) {
+  const ano = String(Math.floor(num / 12));
+  const mes = String((num % 12) + 1).padStart(2, "0");
+
+  return `${ano}-${mes}`;
+}
+
+export function listarUltimosMeses(mesAtual, quantidade) {
+  const numMes = desformatarData(mesAtual);
+  const ultimosMeses = [];
+
+  for (let i = quantidade - 1; i >= 0; i--) {
+    const mes = converterEmData(numMes - i);
+    ultimosMeses.push(mes);
+  }
+
+  return ultimosMeses;
+}
+
+export function abreviarMes(data) {
+  const meses = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  let nomeMes = meses[data.split("-")[1] - 1];
+
+  return nomeMes;
+}
