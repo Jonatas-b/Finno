@@ -3,10 +3,10 @@ import { capitalizar } from "./utils/texto.js";
 import { formatarComoMoeda, desformatarMoeda } from "./utils/moeda.js";
 import { carregarUsuario, getUserConfig, atualizarDadosUsuario, removerTransacoesDoMes } from "./modules/usuario.js";
 import { lancarDespesa, ligarAcoesDaTabela, carregarLancamentos, renderizarResumo, percentualComprometido, cancelarLancamento, definirTipo, estaEditando, encerrarEdicao } from "./modules/transacoes.js";
-import { exibirDataAtual, obterMesAtual, converterDataParaEscrita, listarUltimosMeses } from "./utils/data.js";
+import { exibirDataAtual, obterMesAtual, converterDataParaEscrita } from "./utils/data.js";
 import { toggleTema } from "./modules/tema.js";
 import { categoriaReceita, filtrarPorMes, filtrarPorCategoria, somarValores } from "./modules/filtros.js";
-import { calcularResumoDoMes, calcularRegra503020, resumirTransacoes } from "./modules/calculos.js";
+import { calcularResumoDoMes, calcularRegra503020 } from "./modules/calculos.js";
 import { categorias } from "./utils/categorias.js";
 import { atualizarHistorico, iniciarFiltrosHistorico } from "./modules/historico.js";
 import { renderizarRegra503020, renderizarRecomendacoes } from "./modules/analise.js";
@@ -44,7 +44,7 @@ function atualizarInfos() {
   document.getElementById("saudacaoNome").innerText = `Olá, ${capitalizar(userConfig.nome)}`;
   document.getElementById("inputName").value = capitalizar(userConfig.nome);
   document.getElementById("salario").innerText = `${formatarComoMoeda(userConfig.salario)}`;
-  if (localStorage.length >= 1) document.getElementById("inputSalario").value = formatarComoMoeda(userConfig.salario);
+  if (localStorage.getItem("finno_user") !== null) document.getElementById("inputSalario").value = formatarComoMoeda(userConfig.salario);
 
   function selecionarPorTexto() {
     const select = document.getElementById("inputAlerta");

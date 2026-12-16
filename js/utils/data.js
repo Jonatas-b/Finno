@@ -1,5 +1,7 @@
 import { capitalizar } from "./texto.js";
 
+const meses = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+
 export function obterMesAtual() {
   const agora = new Date();
 
@@ -22,8 +24,6 @@ export function exibirDataAtual() {
 }
 
 export function converterDataParaEscrita(data) {
-  const meses = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
-
   const ano = data.split("-")[0];
   let nomeMes = meses[data.split("-")[1] - 1];
 
@@ -70,8 +70,7 @@ export function listarUltimosMeses(mesAtual, quantidade) {
 }
 
 export function abreviarMes(data) {
-  const meses = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
-  let nomeMes = meses[data.split("-")[1] - 1];
+  let nomeMes = meses[data.split("-")[1] - 1].substring(0, 3);
 
-  return nomeMes;
+  return nomeMes.toLowerCase();
 }
