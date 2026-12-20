@@ -151,3 +151,11 @@ export function agruparPorMes(transacoes, meses) {
   }
   return resumoDosMeses;
 }
+
+export function restanteNaMeta(percentualRestante, meta) {
+  if (percentualRestante === null) {
+    return null;
+  }
+
+  return percentualRestante >= 100 - meta;
+}
