@@ -4,7 +4,8 @@ import { formatarComoMoeda, desformatarMoeda } from "../utils/moeda.js";
 import { getUserConfig, carregarUsuario, adicionarTransacao, removerTransacao, atualizarTransacao } from "./usuario.js";
 import { converterParaFormatoBR, obterMesAtual, converterDataParaEscrita } from "../utils/data.js";
 import { filtrarPorMes, categoriaReceita, dataEstaNoMes } from "./filtros.js";
-import { calcularResumoDoMes, textoPercentualRestante } from "./calculos.js";
+import { calcularResumoDoMes, textoPercentualRestante, restanteNaMeta } from "./calculos.js";
+import { rotuloDeRecorrencia } from "../utils/recorrencias.js";
 
 // EXIBIR AS LINHAS DAS TABELAS DE LANÇAMENTO, RESUMO NO DASHBOARD E HISTÓRICO
 export function criarLinhaTabelaLancamentos(transacao) {
@@ -15,7 +16,7 @@ export function criarLinhaTabelaLancamentos(transacao) {
       <td>${escaparHtml(capitalizar(transacao.descricao))}</td>
       <td class="item-name"><i class="fa-solid fa-circle" style="color: ${categorias[transacao.categoria].cor}"></i>${categorias[transacao.categoria].label}</td>
       <td>${converterParaFormatoBR(transacao.data)}</td>
-      <td>${capitalizar(transacao.recorrencia)}</td>
+      <td>${rotuloDeRecorrencia(transacao.recorrencia)}</td>
       <td>${formatarComoMoeda(transacao.valor)}</td>
       <td><div><button data-id="${transacao.id}" data-acao="editar" >Editar</button><button data-id="${transacao.id}" data-acao="excluir" >Excluir</button></div></td>
     </tr>
@@ -44,7 +45,7 @@ export function criarLinhaTabelaHistorico(transacao) {
       <td>${escaparHtml(capitalizar(transacao.descricao))}</td>
       <td class="item-name"><i class="fa-solid fa-circle" style="color: ${categorias[transacao.categoria].cor}"></i>${categorias[transacao.categoria].label}</td>
       <td>${converterParaFormatoBR(transacao.data)}</td>
-      <td>${capitalizar(transacao.recorrencia)}</td>
+      <td>${rotuloDeRecorrencia(transacao.recorrencia)}</td>
       <td>${formatarComoMoeda(transacao.valor)}</td>
     </tr>
   `,
@@ -265,9 +266,11 @@ export function exibirBadgeRestante(id, resumo) {
     return;
   }
 
+  const naMeta = restanteNaMeta(resumo.percentualRestante, resumo.meta);
+
   badge.innerText = textoPercentualRestante(resumo.percentualRestante);
-  badge.style.color = resumo.metaEstourada ? "var(--negativo)" : "var(--destaque)";
-  badge.style.background = resumo.metaEstourada ? "var(--semi-transparent-bg-negativo)" : "var(--semi-transparent-bg)";
+  badge.style.color = naMeta ? "var(--destaque)" : "var(--negativo)";
+  badge.style.background = naMeta ? "var(--semi-transparent-bg)" : "var(--semi-transparent-bg-negativo)";
 }
 
 export function percentualComprometido() {
