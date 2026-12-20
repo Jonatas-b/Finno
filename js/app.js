@@ -138,7 +138,7 @@ function exibirTabelaGastosPorCategoria(doMes) {
     linhas += `
       <tr>
         <td class="item-name"><i class="fa-solid fa-circle" style="color: ${info.cor}"></i>${info.label}</td>
-        <td style="color: ${ehReceita ? "var(--destaque)" : "var(--negativo)"}">${ehReceita ? "+" : "-"} ${formatarComoMoeda(total)}</td>
+        <td style="color: ${ehReceita ? "var(--destaque)" : "var(--texto)"}">${ehReceita ? "+" : "-"} ${formatarComoMoeda(total)}</td>
       </tr>
     `;
   }
