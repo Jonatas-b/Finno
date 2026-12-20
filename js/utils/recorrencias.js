@@ -1,4 +1,4 @@
-const labelDeRecorrencia = {
+export const labelDeRecorrencia = {
   unica: "Única",
   mensal: "Mensal",
 };
