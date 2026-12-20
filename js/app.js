@@ -1,5 +1,5 @@
 import { trocaTela } from "./router.js";
-import { capitalizar } from "./utils/texto.js";
+import { capitalizarNome } from "./utils/texto.js";
 import { formatarComoMoeda, desformatarMoeda } from "./utils/moeda.js";
 import { carregarUsuario, getUserConfig, atualizarDadosUsuario, removerTransacoesDoMes } from "./modules/usuario.js";
 import { lancarDespesa, ligarAcoesDaTabela, carregarLancamentos, renderizarResumo, percentualComprometido, cancelarLancamento, definirTipo, estaEditando, encerrarEdicao } from "./modules/transacoes.js";
@@ -41,8 +41,8 @@ function atualizarInfos() {
     document.getElementById("saldoRestante").style.color = "var(--texto)";
   }
 
-  document.getElementById("saudacaoNome").innerText = `Olá, ${capitalizar(userConfig.nome)}`;
-  document.getElementById("inputName").value = capitalizar(userConfig.nome);
+  document.getElementById("saudacaoNome").innerText = `Olá, ${capitalizarNome(userConfig.nome)}`;
+  document.getElementById("inputName").value = capitalizarNome(userConfig.nome);
   document.getElementById("salario").innerText = `${formatarComoMoeda(userConfig.salario)}`;
   if (localStorage.getItem("finno_user") !== null) document.getElementById("inputSalario").value = formatarComoMoeda(userConfig.salario);
 

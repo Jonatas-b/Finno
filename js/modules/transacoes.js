@@ -1,5 +1,5 @@
 import { categorias } from "../utils/categorias.js";
-import { capitalizar } from "../utils/texto.js";
+import { capitalizar, escaparHtml } from "../utils/texto.js";
 import { formatarComoMoeda, desformatarMoeda } from "../utils/moeda.js";
 import { getUserConfig, carregarUsuario, adicionarTransacao, removerTransacao, atualizarTransacao } from "./usuario.js";
 import { converterParaFormatoBR, obterMesAtual, converterDataParaEscrita } from "../utils/data.js";
@@ -12,7 +12,7 @@ export function criarLinhaTabelaLancamentos(transacao) {
     "beforeend",
     `
     <tr>
-      <td>${capitalizar(transacao.descricao)}</td>
+      <td>${escaparHtml(capitalizar(transacao.descricao))}</td>
       <td class="item-name"><i class="fa-solid fa-circle" style="color: ${categorias[transacao.categoria].cor}"></i>${categorias[transacao.categoria].label}</td>
       <td>${converterParaFormatoBR(transacao.data)}</td>
       <td>${capitalizar(transacao.recorrencia)}</td>
@@ -28,7 +28,7 @@ export function criarLinhaTabelaResumo(transacao) {
     "beforeend",
     `
     <tr>
-      <td>${capitalizar(transacao.descricao)}</td>
+      <td>${escaparHtml(capitalizar(transacao.descricao))}</td>
       <td class="item-name"><i class="fa-solid fa-circle" style="color: ${categorias[transacao.categoria].cor}"></i>${categorias[transacao.categoria].label}</td>
       <td>${formatarComoMoeda(transacao.valor)}</td>
     </tr>
@@ -41,7 +41,7 @@ export function criarLinhaTabelaHistorico(transacao) {
     "beforeend",
     `
     <tr>
-      <td>${capitalizar(transacao.descricao)}</td>
+      <td>${escaparHtml(capitalizar(transacao.descricao))}</td>
       <td class="item-name"><i class="fa-solid fa-circle" style="color: ${categorias[transacao.categoria].cor}"></i>${categorias[transacao.categoria].label}</td>
       <td>${converterParaFormatoBR(transacao.data)}</td>
       <td>${capitalizar(transacao.recorrencia)}</td>
