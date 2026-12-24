@@ -6,6 +6,7 @@ import { converterParaFormatoBR, obterMesAtual, converterDataParaEscrita } from 
 import { filtrarPorMes, categoriaReceita, dataEstaNoMes } from "./filtros.js";
 import { calcularResumoDoMes, textoPercentualRestante, restanteNaMeta } from "./calculos.js";
 import { rotuloDeRecorrencia } from "../utils/recorrencias.js";
+import { ordenarPorDataDecrescente } from "./lista.js";
 
 // EXIBIR AS LINHAS DAS TABELAS DE LANÇAMENTO, RESUMO NO DASHBOARD E HISTÓRICO
 export function criarLinhaTabelaLancamentos(transacao) {
@@ -79,7 +80,7 @@ export function carregarLancamentos() {
 
   carregarUsuario();
   const userConfig = getUserConfig();
-  const lancamentosDoMes = filtrarPorMes(userConfig.transacoes, obterMesAtual());
+  const lancamentosDoMes = ordenarPorDataDecrescente(filtrarPorMes(userConfig.transacoes, obterMesAtual()));
 
   if (lancamentosDoMes.length === 0) {
     document.getElementById("tabelaLancamentos").insertAdjacentHTML(

@@ -5,6 +5,7 @@ import { obterMesAtual, converterDataParaEscrita } from "../utils/data.js";
 import { criarLinhaTabelaHistorico, exibirBadgeRestante } from "./transacoes.js";
 import { formatarComoMoeda } from "../utils/moeda.js";
 import { categorias } from "../utils/categorias.js";
+import { ordenarPorDataDecrescente } from "./lista.js";
 
 function mostrar(elemento, visivel) {
   elemento.style.display = visivel ? "" : "none";
@@ -77,7 +78,7 @@ export function atualizarHistorico() {
   const categoriaFiltrada = document.getElementById("inputFiltroCategoria").value;
   const { transacoes, salario, alerta } = getUserConfig();
 
-  const listaDaTabela = filtrarPorMesECategoria(transacoes, mesFiltrado, categoriaFiltrada);
+  const listaDaTabela = ordenarPorDataDecrescente(filtrarPorMesECategoria(transacoes, mesFiltrado, categoriaFiltrada));
   const resumo = calcularResumoDoMes(transacoes, mesFiltrado, obterMesAtual(), salario, alerta);
 
   desenharTabela(listaDaTabela, tituloDoMes(mesFiltrado));
