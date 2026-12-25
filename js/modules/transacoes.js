@@ -7,6 +7,7 @@ import { filtrarPorMes, categoriaReceita, dataEstaNoMes } from "./filtros.js";
 import { calcularResumoDoMes, textoPercentualRestante, restanteNaMeta } from "./calculos.js";
 import { rotuloDeRecorrencia } from "../utils/recorrencias.js";
 import { ordenarPorDataDecrescente } from "./lista.js";
+import { situacaoDoMes } from "./fechamento.js";
 
 // EXIBIR AS LINHAS DAS TABELAS DE LANÇAMENTO, RESUMO NO DASHBOARD E HISTÓRICO
 export function criarLinhaTabelaLancamentos(transacao) {
@@ -219,9 +220,20 @@ export function lancarDespesa(aoSalvar) {
       encerrarEdicao();
       mensagem = atualizou ? "Edição concluída." + avisoDeOutroMes(dados.data) : "Este lançamento não existe mais, então nada foi alterado.";
     } else {
+      const situacaoMes = situacaoDoMes(dados.data, obterMesAtual());
+
+      if (situacaoMes === "fechado") {
+        alert("Este mês já fechou. Lance com a data de hoje.");
+        return;
+      }
+
       adicionarTransacao({ id: Date.now(), ...dados });
       limparFormulario();
       mensagem = "Lançamento concluído." + avisoDeOutroMes(dados.data);
+
+      if (situacaoMes === "futuro") {
+        mensagem += "\n\nVocê só poderá editá-lo ou excluí-lo quando esse mês chegar.";
+      }
     }
 
     aoSalvar();
